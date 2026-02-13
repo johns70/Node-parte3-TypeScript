@@ -2,16 +2,25 @@
 // const { getUUID } = require('../plugins/get-id.plugin');
 // const { getAge } = require('../plugins/get-age.plugin');
 // const { getAge, getUUID } = require('../plugins');
+interface buildMakePersonOptions {
+  getUUID: () => {},
+  getAge: () => {}
+}
 
-const buildMakePerson = ({ getUUID, getAge }) => {
+interface PersonOptions {
+  name: string,
+  birthdate: string
+}
 
-  return ({ name, birthdate }) => {
+export const buildMakePerson = ({ getUUID, getAge }: buildMakePersonOptions) => {
+
+  return ({ name, birthdate }: PersonOptions) => {
 
     return {
       id: getUUID(),
       name: name,
       birthdate: birthdate,
-      age: getAge(birthdate),
+      age: getAge(),
     }
   }
 
@@ -25,7 +34,3 @@ const buildMakePerson = ({ getUUID, getAge }) => {
 
 // console.log(john);
 
-
-module.exports = {
-  buildMakePerson,
-}

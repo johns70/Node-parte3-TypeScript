@@ -1,4 +1,10 @@
-const users = [
+interface Users{
+  id: number,
+  name: string
+}
+
+
+const users: Users[] = [
   {
     id: 1,
     name: 'John Doe',
@@ -10,16 +16,12 @@ const users = [
 ];
 
 
-const getUserById = ( id, callback ) => {
+export const getUserById = ( id: number, callback: (error?:string, user?: Users) => void ) => {
 
   const user = users.find( (user) => user.id === id );
 
   ( user )
-    ? callback( null, user ) 
+    ? callback( undefined, user ) 
     : callback(`User not found with id ${id}`); 
 }
 
-
-module.exports = {
-  getUserById,
-}
